@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 
-const links = ["work", "experience", "stack", "contact"];
+const links = ["work", "about", "experience", "stack", "contact"];
 
 export default function Menu() {
   const [open, setOpen] = useState(false);

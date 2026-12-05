@@ -1,8 +1,14 @@
 import type { CSSProperties } from "react";
 import Menu from "@/components/Menu";
-import { experience, profile, projects, stack } from "@/lib/data";
+import Name from "@/components/Name";
+import Shell from "@/components/Shell";
+import Visual from "@/components/Visual";
+import { education, experience, profile, projects, stack } from "@/lib/data";
+import { getContributions } from "@/lib/github";
+import { icons } from "@/lib/icons";
 
 const name = profile.short.toUpperCase();
+const mono: Record<string, string> = { "C#": "C#", Photoshop: "Ps", Canva: "Cv" };
 
 function Section({ id, title, count, children }: { id: string; title: string; count?: string; children: React.ReactNode }) {
   return (
@@ -16,7 +22,9 @@ function Section({ id, title, count, children }: { id: string; title: string; co
   );
 }
 
-export default function Page() {
+export default async function Page() {
+  const days = await getContributions(profile.github);
+  const skills = stack.flatMap((g) => g.items.map(([name]) => name));
   const contacts = [
     ["email", `mailto:${profile.email}`],
     ["github", `https://github.com/${profile.github}`],
@@ -32,32 +40,34 @@ export default function Page() {
         </nav>
       </header>
 
+      <div className="progress" aria-hidden="true" />
+
       <main id="top">
-        <div className="hero">
-          <div className="aurora" aria-hidden="true">
-            {["lime", "orange", "amber"].map((c) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={c} className={`orb ${c}`} src={`/orb-${c}.svg`} alt="" />
-            ))}
-          </div>
-          <div className="wrap hero-grid">
-            <p className="status">● open to work · {profile.location.split(",")[0]}</p>
-            <h1 aria-label={profile.name}>
-              {[...name].map((ch, i) => (
-                <span key={i} aria-hidden="true" style={{ "--i": i, "--x": `${(i / (name.length - 1)) * 100}%` } as CSSProperties}>{ch}</span>
-              ))}
-            </h1>
-            <p className="tagline">{profile.role.charAt(0) + profile.role.slice(1).toLowerCase()}. <span>{profile.tagline}</span></p>
-            <div className="code">
-              <div className="dots" aria-hidden="true">
-                {[1, 2, 3].map((n) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={n} src={`/dot-${n}.svg`} width={10} height={10} alt="" />
-                ))}
+        <div className="wrap hero">
+          <p className="meta">
+            <span>{profile.role}</span>
+            <span>{profile.location}</span>
+          </p>
+          <Name full={profile.name} />
+          <div className="intro">
+            <div>
+              <p className="lead">
+                Fullstack developer, sekarang pegang front-end di Dignition sambil kuliah Sistem Informasi di {education.school}. <em>{profile.tagline}</em>
+              </p>
+              <div className="actions">
+                <a className="btn solid" href="#work">Lihat karya</a>
+                <a className="btn" href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer">GitHub ↗</a>
               </div>
-              <pre>{`const me = {\n  name: "${profile.short}",\n  role: "developer",\n  ships: true,\n};`}</pre>
             </div>
-            <a className="cta" href="#work">lihat karya ↓</a>
+            <Shell />
+          </div>
+        </div>
+
+        <div className="marquee" aria-hidden="true">
+          <div>
+            {[0, 1].map((copy) => (
+              <p key={copy}>{skills.map((s) => <span key={s}>{s}</span>)}</p>
+            ))}
           </div>
         </div>
 
@@ -65,25 +75,57 @@ export default function Page() {
           <ol className="cards">
             {projects.map((p, i) => (
               <li key={p.slug} className="card" style={{ "--a": p.color[0], "--ink": p.color[1], "--sub": p.color[2], "--n": i } as CSSProperties}>
-                <a href={p.demo ?? `https://github.com/${profile.github}/${p.repo}`} target="_blank" rel="noreferrer">
+                <article>
                   <b className="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</b>
-                  <h3>{p.slug} <span aria-hidden="true">↗</span></h3>
+                  <h3>
+                    <a href={p.demo ?? `https://github.com/${profile.github}/${p.repo}`} target="_blank" rel="noreferrer">
+                      {p.slug} <span aria-hidden="true">↗</span>
+                    </a>
+                  </h3>
                   <p className="desc">{p.short}</p>
                   <p className="tech">{p.tech}</p>
-                  <div className="shot">
-                    {p.image
-                      ? // eslint-disable-next-line @next/next/no-img-element
-                        <img src={p.image} alt={`Screenshot ${p.slug}`} loading="lazy" />
-                      : <span>screenshot project</span>}
-                  </div>
-                </a>
+                  <Visual p={p} />
+                </article>
               </li>
             ))}
           </ol>
         </Section>
 
+        <Section id="about" title="about">
+          <div className="bento">
+            <figure className="tile portrait">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={profile.avatar} alt={`${profile.name} dari belakang, memakai jaket Veterantech`} width={460} height={460} loading="lazy" />
+            </figure>
+            {days && (
+              <a className="tile graph" href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer">
+                <small>kontribusi github · {profile.github} ↗</small>
+                <div role="img" aria-label={`Grafik kontribusi GitHub ${profile.github} setahun terakhir`}>
+                  {Array.from({ length: new Date(days[0].date).getUTCDay() }, (_, i) => <i key={`pad${i}`} className="pad" />)}
+                  {days.map((d) => <i key={d.date} data-level={d.level} />)}
+                </div>
+              </a>
+            )}
+            <div className="tile gpa">
+              <small>ipk</small>
+              <b>{education.gpa.split("/")[0]}</b>
+              <span>dari {education.gpa.split("/")[1]}</span>
+            </div>
+            <div className="tile">
+              <small>kuliah</small>
+              <strong>{education.school}</strong>
+              <span>{education.major}</span>
+            </div>
+            <div className="tile">
+              <small>lokasi</small>
+              <strong>{profile.location}</strong>
+              <span>{profile.role}</span>
+            </div>
+          </div>
+        </Section>
+
         <Section id="experience" title="experience">
-          <ul>
+          <ul className="timeline">
             {experience.map((e) => (
               <li key={e.role} className="job">
                 <div>
@@ -97,14 +139,28 @@ export default function Page() {
         </Section>
 
         <Section id="stack" title="stack">
-          <dl>
-            {Object.entries(stack).map(([k, v]) => (
-              <div key={k} className="row">
-                <dt>{k}</dt>
-                <dd>{v.join(", ")}</dd>
+          <div className="stack">
+            {stack.map((g, i) => (
+              <div key={g.title} className="panel">
+                <header>
+                  <h3><span>{String(i + 1).padStart(2, "0")} /</span> {g.title}</h3>
+                  <small>{g.items.length} tech</small>
+                </header>
+                <p>{g.desc}</p>
+                <ul>
+                  {g.items.map(([t, role]) => (
+                    <li key={t}>
+                      {icons[t]
+                        ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[t].path} /></svg>
+                        : <b aria-hidden="true">{mono[t] ?? t.slice(0, 2)}</b>}
+                      {t}
+                      <em>{role}</em>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
-          </dl>
+          </div>
         </Section>
 
         <Section id="contact" title="contact">

@@ -2,10 +2,9 @@
 export const profile = {
   name: "Muzhaffar Shadiq",
   short: "Muzhaffar",
-  role: "Software Developer",
+  role: "Fullstack Developer",
   tagline: "Dari ide sampai deploy.",
   location: "Jakarta, Indonesia",
-  openToWork: true,
   github: "mrshaadiq",
   linkedin: "muzhaffar-shadiq12",
   instagram: "mr.shaadiq",
@@ -19,14 +18,18 @@ export type Project = {
   stack: string[]; repo?: string;
   demo?: string; image?: string; // image: path di folder public/
   short: string; tech: string; color: [string, string, string]; // kartu: latar, teks, teks kecil
+  visual: "browser" | "terminal" | "phone" | "checklist";
+  flow?: string[]; // ilustrasi alur kalau belum ada screenshot
 };
 
 export const projects: Project[] = [
   {
     slug: "dignition-lms",
+    visual: "browser",
+    image: "/dignition.png",
     short: "Front-end platform belajar (LMS) Dignition.",
     tech: "Next.js",
-    color: ["#c8f53c", "#14170a", "#2f3813"],
+    color: ["#17150f", "#f4f1e8", "#9c988a"],
     desc: "Front-end platform Learning Management System Dignition (2026).",
     problem: "Menyediakan pengalaman belajar digital yang modern dan mulus.",
     feature: "Antarmuka LMS yang responsif.",
@@ -36,9 +39,11 @@ export const projects: Project[] = [
   },
   {
     slug: "ticketing-api",
+    visual: "terminal",
+    flow: ["pesan tiket", "kuota ditahan 15 menit", "maksimal 4 tiket per event", "tiket berkode unik terbit"],
     short: "API tiket event yang tahan oversell.",
     tech: "TypeScript · Fastify · PostgreSQL",
-    color: ["#ff6a2b", "#1f0b02", "#46190a"],
+    color: ["#17150f", "#f4f1e8", "#9c988a"],
     desc: "API penjualan tiket event dengan kuota terbatas.",
     problem: "Kuota tidak boleh oversell walau ratusan request datang bersamaan.",
     feature: "Pesanan menahan kuota 15 menit, maksimal 4 tiket per event.",
@@ -48,9 +53,11 @@ export const projects: Project[] = [
   },
   {
     slug: "nura-app",
+    visual: "phone",
+    flow: ["scan fisik 3 langkah", "kuesioner sesuai usia", "analisis AI online", "offline: model on-device"],
     short: "Skrining dini stunting di mobile.",
     tech: "React Native · Expo · ONNX",
-    color: ["#f4f1e8", "#16140e", "#4a463a"],
+    color: ["#17150f", "#f4f1e8", "#9c988a"],
     desc: "Aplikasi mobile untuk skrining dini stunting.",
     problem: "Deteksi dini stunting dan malnutrisi pada anak.",
     feature: "Scan fisik 3 langkah dan kuesioner sesuai usia.",
@@ -60,9 +67,11 @@ export const projects: Project[] = [
   },
   {
     slug: "napascare",
+    visual: "checklist",
+    flow: ["isi gejala", "cek tanda bahaya", "saran tindak lanjut", "pengingat obat"],
     short: "Prototipe analisis awal keluhan napas.",
     tech: "TypeScript",
-    color: ["#ffb020", "#231702", "#4e3606"],
+    color: ["#17150f", "#f4f1e8", "#9c988a"],
     desc: "Prototipe analisis awal keluhan pernapasan (JOINTS UGM 2026).",
     problem: "Membantu pengguna memahami langkah tindak lanjut keluhan napas.",
     feature: "Skrining gejala, cek tanda bahaya, pengingat obat.",
@@ -72,12 +81,33 @@ export const projects: Project[] = [
   },
 ];
 
-export const stack: Record<string, string[]> = {
-  frontend: ["HTML", "CSS", "JavaScript", "React", "Next.js"],
-  backend: ["Node.js", "Fastify", "PostgreSQL"],
-  tools: ["Docker", "GitHub Actions", "Expo"],
-  design: ["Photoshop", "CorelDRAW", "Canva"],
-};
+export const stack: { title: string; desc: string; items: [name: string, role: string][] }[] = [
+  {
+    title: "languages",
+    desc: "Bahasa markup, web, server, dan sistem",
+    items: [["HTML", "markup"], ["CSS", "styling"], ["JavaScript", "web"], ["TypeScript", "typed js"], ["PHP", "server-side"], ["Python", "scripting"], ["C", "systems"], ["C#", ".net"]],
+  },
+  {
+    title: "frameworks & libraries",
+    desc: "UI web, aplikasi mobile, dan back-end",
+    items: [["React", "component ui"], ["Next.js", "fullstack"], ["Tailwind CSS", "utility css"], ["Vite", "build tool"], ["React Native", "mobile"], ["Expo", "mobile kit"], ["Node.js", "runtime"], ["Fastify", "rest api"], ["Hono", "edge api"], ["Laravel", "fullstack"]],
+  },
+  {
+    title: "databases",
+    desc: "Penyimpanan data",
+    items: [["PostgreSQL", "relational"], ["SQLite", "embedded"], ["Supabase", "backend"], ["Firebase", "backend"]],
+  },
+  {
+    title: "devops & tools",
+    desc: "Versi, testing, dan deploy",
+    items: [["Git", "versioning"], ["Docker", "containers"], ["GitHub Actions", "ci/cd"], ["Cloudflare", "deploy"], ["Vitest", "testing"]],
+  },
+  {
+    title: "design",
+    desc: "Grafis dan materi publikasi",
+    items: [["Photoshop", "editing"], ["CorelDRAW", "vector"], ["Canva", "layout"]],
+  },
+];
 
 export const education = {
   school: "UPN Veteran Jakarta",
