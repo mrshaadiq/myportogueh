@@ -18,7 +18,7 @@ export type Project = {
   slug: string; desc: string; problem: string; feature: string; result: string;
   stack: string[]; repo?: string;
   demo?: string; image?: string; // image: path di folder public/
-  short: string; tech: string; color: [string, string]; // tampilan kartu
+  short: string; tech: string; color: [string, string, string]; // kartu: latar, teks, teks kecil
 };
 
 export const projects: Project[] = [
@@ -26,7 +26,7 @@ export const projects: Project[] = [
     slug: "dignition-lms",
     short: "Front-end platform belajar (LMS) Dignition.",
     tech: "Next.js",
-    color: ["#2563eb", "#0b1740"],
+    color: ["#c8f53c", "#14170a", "#2f3813"],
     desc: "Front-end platform Learning Management System Dignition (2026).",
     problem: "Menyediakan pengalaman belajar digital yang modern dan mulus.",
     feature: "Antarmuka LMS yang responsif.",
@@ -38,7 +38,7 @@ export const projects: Project[] = [
     slug: "ticketing-api",
     short: "API tiket event yang tahan oversell.",
     tech: "TypeScript · Fastify · PostgreSQL",
-    color: ["#7e22ce", "#1c0b3a"],
+    color: ["#ff6a2b", "#1f0b02", "#46190a"],
     desc: "API penjualan tiket event dengan kuota terbatas.",
     problem: "Kuota tidak boleh oversell walau ratusan request datang bersamaan.",
     feature: "Pesanan menahan kuota 15 menit, maksimal 4 tiket per event.",
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     slug: "nura-app",
     short: "Skrining dini stunting di mobile.",
     tech: "React Native · Expo · ONNX",
-    color: ["#0e7490", "#062433"],
+    color: ["#f4f1e8", "#16140e", "#4a463a"],
     desc: "Aplikasi mobile untuk skrining dini stunting.",
     problem: "Deteksi dini stunting dan malnutrisi pada anak.",
     feature: "Scan fisik 3 langkah dan kuesioner sesuai usia.",
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     slug: "napascare",
     short: "Prototipe analisis awal keluhan napas.",
     tech: "TypeScript",
-    color: ["#4f46e5", "#13103d"],
+    color: ["#ffb020", "#231702", "#4e3606"],
     desc: "Prototipe analisis awal keluhan pernapasan (JOINTS UGM 2026).",
     problem: "Membantu pengguna memahami langkah tindak lanjut keluhan napas.",
     feature: "Skrining gejala, cek tanda bahaya, pengingat obat.",

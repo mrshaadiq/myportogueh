@@ -35,7 +35,7 @@ export default function Page() {
       <main id="top">
         <div className="hero">
           <div className="aurora" aria-hidden="true">
-            {["blue", "purple", "cyan"].map((c) => (
+            {["lime", "orange", "amber"].map((c) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={c} className={`orb ${c}`} src={`/orb-${c}.svg`} alt="" />
             ))}
@@ -64,7 +64,7 @@ export default function Page() {
         <Section id="work" title="selected work" count={String(projects.length).padStart(2, "0")}>
           <ol className="cards">
             {projects.map((p, i) => (
-              <li key={p.slug} className="card" style={{ "--a": p.color[0], "--b": p.color[1], "--n": i } as CSSProperties}>
+              <li key={p.slug} className="card" style={{ "--a": p.color[0], "--ink": p.color[1], "--sub": p.color[2], "--n": i } as CSSProperties}>
                 <a href={p.demo ?? `https://github.com/${profile.github}/${p.repo}`} target="_blank" rel="noreferrer">
                   <b className="num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</b>
                   <h3>{p.slug} <span aria-hidden="true">↗</span></h3>

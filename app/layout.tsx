@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: `${profile.name} — ${profile.role}`,
   description: `Portfolio ${profile.name}, ${profile.role}. ${profile.tagline}`,
 };
-export const viewport: Viewport = { themeColor: "#0a0b1a" };
+export const viewport: Viewport = { themeColor: "#0e0d0a" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
