@@ -18,11 +18,15 @@ export type Project = {
   slug: string; desc: string; problem: string; feature: string; result: string;
   stack: string[]; repo?: string;
   demo?: string; image?: string; // image: path di folder public/
+  short: string; tech: string; color: [string, string]; // tampilan kartu
 };
 
 export const projects: Project[] = [
   {
     slug: "dignition-lms",
+    short: "Front-end platform belajar (LMS) Dignition.",
+    tech: "Next.js",
+    color: ["#2563eb", "#0b1740"],
     desc: "Front-end platform Learning Management System Dignition (2026).",
     problem: "Menyediakan pengalaman belajar digital yang modern dan mulus.",
     feature: "Antarmuka LMS yang responsif.",
@@ -32,6 +36,9 @@ export const projects: Project[] = [
   },
   {
     slug: "ticketing-api",
+    short: "API tiket event yang tahan oversell.",
+    tech: "TypeScript · Fastify · PostgreSQL",
+    color: ["#7e22ce", "#1c0b3a"],
     desc: "API penjualan tiket event dengan kuota terbatas.",
     problem: "Kuota tidak boleh oversell walau ratusan request datang bersamaan.",
     feature: "Pesanan menahan kuota 15 menit, maksimal 4 tiket per event.",
@@ -41,6 +48,9 @@ export const projects: Project[] = [
   },
   {
     slug: "nura-app",
+    short: "Skrining dini stunting di mobile.",
+    tech: "React Native · Expo · ONNX",
+    color: ["#0e7490", "#062433"],
     desc: "Aplikasi mobile untuk skrining dini stunting.",
     problem: "Deteksi dini stunting dan malnutrisi pada anak.",
     feature: "Scan fisik 3 langkah dan kuesioner sesuai usia.",
@@ -50,6 +60,9 @@ export const projects: Project[] = [
   },
   {
     slug: "napascare",
+    short: "Prototipe analisis awal keluhan napas.",
+    tech: "TypeScript",
+    color: ["#4f46e5", "#13103d"],
     desc: "Prototipe analisis awal keluhan pernapasan (JOINTS UGM 2026).",
     problem: "Membantu pengguna memahami langkah tindak lanjut keluhan napas.",
     feature: "Skrining gejala, cek tanda bahaya, pengingat obat.",
@@ -61,10 +74,8 @@ export const projects: Project[] = [
 
 export const stack: Record<string, string[]> = {
   frontend: ["HTML", "CSS", "JavaScript", "React", "Next.js"],
-  languages: ["TypeScript", "C"],
-  backend: ["Node.js", "Fastify"],
-  data: ["PostgreSQL", "SQLite", "Supabase"],
-  tools: ["Docker", "GitHub Actions", "Expo", "VS Code"],
+  backend: ["Node.js", "Fastify", "PostgreSQL"],
+  tools: ["Docker", "GitHub Actions", "Expo"],
   design: ["Photoshop", "CorelDRAW", "Canva"],
 };
 
@@ -75,30 +86,10 @@ export const education = {
   gpa: "3.80/4.00",
 };
 
-// Kosong = experience.log disembunyikan. Terbaru di atas.
-export const experience: { hash: string; role: string; org: string; date: string; notes: string[] }[] = [
-  {
-    hash: "a1f9c3e", role: "Front-End Developer", org: "Dignition (KSM Veterantech UPNVJ)", date: "Apr 2026 - sekarang",
-    notes: ["Membangun UI website Dignition yang responsif dari desain UI/UX", "Integrasi data dan API bersama tim back-end", "Maintenance dan perbaikan bug visual"],
-  },
-  {
-    hash: "9c4e81b", role: "Staff Program Experience", org: "Lombakan", date: "Apr 2026 - sekarang",
-    notes: ["Merancang learning journey dan timeline mentoring persiapan lomba nasional", "Memantau progres peserta dan mengelola feedback"],
-  },
-  {
-    hash: "7b2d0a4", role: "Staff Perlengkapan", org: "Tech For Society 2026", date: "Apr 2026 - Mei 2026",
-    notes: ["Mengelola logistik, inventaris, dan mitigasi risiko teknis"],
-  },
-  {
-    hash: "5e07fd2", role: "Freelance Data Entry", org: "PT Maheer Travelindo Pesona Wisata", date: "Jan 2026 - Feb 2026",
-    notes: ["Input dan validasi data perjalanan jamaah haji dan umrah"],
-  },
-  {
-    hash: "3a9b6c1", role: "Vice Project Officer", org: "LDKMM Fakultas Ilmu Komputer", date: "Okt 2025 - Nov 2025",
-    notes: ["Mengoordinasi divisi dan jalannya acara bersama Project Officer"],
-  },
-  {
-    hash: "1d8f5a0", role: "Graphic Designer & Broadcast Production", org: "Yayasan Taman Qur'an Indonesia", date: "Jul 2023 - Mei 2025",
-    notes: ["Mendesain materi publikasi dan menjaga identitas visual", "Dokumentasi kamera dan live streaming"],
-  },
+// Terbaru di atas.
+export const experience = [
+  { role: "Front-End Developer", org: "Dignition, KSM Veterantech UPNVJ", date: "Apr 2026 — kini" },
+  { role: "Staff Program Experience", org: "Lombakan", date: "Apr 2026 — kini" },
+  { role: "Vice Project Officer", org: "LDKMM Fakultas Ilmu Komputer", date: "Okt — Nov 2025" },
+  { role: "Graphic Designer & Broadcast", org: "Yayasan Taman Qur'an Indonesia", date: "2023 — 2025" },
 ];

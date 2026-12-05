@@ -1,6 +1,6 @@
 # Portfolio Muzhaffar
 
-Portfolio bergaya code editor (Next.js).
+Portfolio satu halaman (Next.js, static export).
 
     npm install
     npm run dev     # http://localhost:3000
